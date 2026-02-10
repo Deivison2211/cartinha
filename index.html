@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Nicoli ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+        background: linear-gradient(to top, #ff7eb3, #ff758c, #6a82fb);
+        padding: 15px;
+    }
+
+    .card {
+        background: rgba(0,0,0,0.35);
+        padding: 25px;
+        border-radius: 18px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        max-width: 90%;
+    }
+
+    .nome {
+        font-size: 28px;
+        font-weight: bold;
+        animation: brilho 2s infinite alternate;
+    }
+
+    @keyframes brilho {
+        from { text-shadow: 0 0 5px white, 0 0 10px #ff9ecb; }
+        to { text-shadow: 0 0 15px white, 0 0 30px #ff4f81; }
+    }
+
+    .heart {
+        font-size: 38px;
+        animation: beat 1s infinite;
+        margin: 10px 0;
+    }
+
+    @keyframes beat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    .texto {
+        font-size: 16px;
+        line-height: 1.5;
+        min-height: 70px;
+    }
+
+    button {
+        margin-top: 12px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 10px;
+        background: white;
+        color: #ff4f81;
+        font-size: 15px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .extra {
+        margin-top: 15px;
+        font-size: 16px;
+        opacity: 0;
+        transition: opacity 0.8s;
+    }
+
+    .mostrar {
+        opacity: 1;
+    }
+
+    .falling-heart {
+        position: fixed;
+        top: -10px;
+        font-size: 18px;
+        animation: fall linear forwards;
+        opacity: 0.8;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+    <div class="nome">Nicoli ✨</div>
+    <div class="heart">❤️</div>
+
+    <div class="texto" id="mensagem"></div>
+
+    <button onclick="mostrarMensagem()">Clica aqui 💖</button>
+
+    <div class="extra" id="extra">
+        eu sempre te amarei independete das dificuldades,
+        porque eu te escolhi e não desejo outra pessoa,
+        mesmo que eu te faça raiva as vezes. 💫  
+        — Deivison
+    </div>
+</div>
+
+<script>
+/* texto inicial a aparecer */
+const texto = "Você é a gatinha mais linda e cheirosa, eu te amo muito, minha coelinha. 💖";
+let i = 0;
+
+function escrever() {
+    if (i < texto.length) {
+        document.getElementById("mensagem").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escrever, 40);
+    }
+}
+escrever();
+
+/* botão mostra texto + música */
+function mostrarMensagem() {
+    document.getElementById("extra").classList.add("mostrar");
+    document.getElementById("musica").play();
+}
+
+/* corações a cair */
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.className = "falling-heart";
+    heart.innerText = "💗";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(criarCoracao, 400);
+</script>
+
+</body>
+</html>
